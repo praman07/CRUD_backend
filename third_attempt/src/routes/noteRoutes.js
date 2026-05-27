@@ -1,5 +1,8 @@
 import express from "express";
 import { createNote, getAllNotes, getNoteById, updateNote, deleteNote } from "../controllers/noteController.js";
+import { createRequire } from 'module';
+
+const require = createRequire(import.meta.url);
 
 const router = express.Router();
 
@@ -17,6 +20,3 @@ router.patch("/:id", updateNote);
 router.delete("/:id", deleteNote);
 
 export default router;
-
-
-
